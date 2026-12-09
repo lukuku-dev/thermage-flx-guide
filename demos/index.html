@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>써마지 FLX 페이지 개선 데모</title>
+  <style>
+    :root { color-scheme:light; font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:#302734; background:#faf8fa; word-break:keep-all }
+    * { box-sizing:border-box }
+    body,h1,h2,p { margin:0 }
+    button,a { font:inherit }
+    button { cursor:pointer; color:inherit }
+    a { color:inherit; text-underline-offset:3px }
+    :focus-visible { outline:3px solid #9c60a7; outline-offset:3px }
+    .wrap { max-width:1760px; margin:auto; padding-inline:clamp(16px,3.2vw,54px) }
+    .top { background:#35293a; color:white }
+    .top .wrap { min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:16px }
+    .top b { font:700 20px/1 Arial,sans-serif; letter-spacing:-1px }
+    .top span { font-size:14px; color:#f0e8f1 }
+    .intro { padding-block:clamp(22px,3vw,42px) 20px }
+    h1 { font-size:clamp(24px,2.45vw,39px); letter-spacing:-.06em; line-height:1.3 }
+    .mobile-nav { display:none }
+    .panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2vw,32px); padding-bottom:32px }
+    .panel { min-width:0; border:1px solid #ded7de; border-top:2px solid #59465f; background:white; scroll-margin-top:10px }
+    .panel-header { padding:16px clamp(14px,1.5vw,24px) 14px; border-bottom:1px solid #ded7de }
+    .actions { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
+    .toggle { display:inline-flex; border:1px solid #c9bbce; border-radius:5px; overflow:hidden }
+    .toggle button { border:0; background:#fff; padding:5px 13px; color:#615766; font-size:14px; line-height:1.4 }
+    .toggle button[aria-pressed=true] { background:#54395e; color:white; font-weight:650 }
+    .toggle button:focus-visible { outline-offset:-3px }
+    .links { display:flex; align-items:center; gap:12px }
+    .links button,.links a { background:none; border:0; padding:4px 1px; color:#66566c; font-size:14px; text-decoration:underline; text-underline-offset:3px }
+    h2 { margin-top:12px; font-size:clamp(20px,1.65vw,27px); line-height:1.3; letter-spacing:-.05em }
+    .preview { display:block; border:0; width:100%; height:clamp(520px,69vh,840px); background:#fcfafc }
+    @media(max-width:850px) {
+      .panels { grid-template-columns:1fr }
+      .intro { padding-bottom:16px }
+      .mobile-nav { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px; font-size:14px; color:#614e69 }
+      .preview { height:clamp(410px,60vh,650px) }
+    }
+    @media(max-width:420px) {
+      .panel-header { padding:12px }
+      .links { gap:8px }
+      .toggle button { padding:6px 10px }
+      .top span { font-size:13px }
+    }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap"><b>Palmata</b><span>솔타메디칼코리아 제안용</span></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>써마지 FLX 페이지 개선 데모</h1>
+      <nav class="mobile-nav" aria-label="데모 바로가기"><a href="#skin">피부 상태별 상담</a><a href="#cost">600샷 비용 비교</a></nav>
+    </div>
+    <div class="panels">
+      <section class="panel" id="skin" aria-labelledby="skin-title">
+        <div class="panel-header">
+          <div class="actions">
+            <div class="toggle" role="group" aria-label="피부 상태별 상담 가이드 버전">
+              <button type="button" data-mode="before" aria-controls="skin-preview" aria-pressed="false">개선 전</button>
+              <button type="button" data-mode="after" aria-controls="skin-preview" aria-pressed="true">개선 후</button>
+            </div>
+            <div class="links"><button type="button" data-notes>개선 근거</button><a data-open href="../#after" target="_blank" rel="noopener">크게 보기</a></div>
+          </div>
+          <h2 id="skin-title">피부 상태별 상담 가이드</h2>
+        </div>
+        <iframe class="preview" id="skin-preview" title="피부 상태별 상담 가이드 미리보기" src="../#after"></iframe>
+      </section>
+      <section class="panel" id="cost" aria-labelledby="cost-title">
+        <div class="panel-header">
+          <div class="actions">
+            <div class="toggle" role="group" aria-label="비용 비교 가이드 버전">
+              <button type="button" data-mode="before" aria-controls="cost-preview" aria-pressed="false">개선 전</button>
+              <button type="button" data-mode="after" aria-controls="cost-preview" aria-pressed="true">개선 후</button>
+            </div>
+            <div class="links"><button type="button" data-notes>개선 근거</button><a data-open href="../cost-guide/#after" target="_blank" rel="noopener">크게 보기</a></div>
+          </div>
+          <h2 id="cost-title">600샷 비용 비교 가이드</h2>
+        </div>
+        <iframe class="preview" id="cost-preview" title="600샷 비용 비교 가이드 미리보기" src="../cost-guide/#after"></iframe>
+      </section>
+    </div>
+  </main>
+  <script>
+    for (const panel of document.querySelectorAll('.panel')) {
+      const frame = panel.querySelector('iframe');
+      const versionButtons = panel.querySelectorAll('[data-mode]');
+      const openLink = panel.querySelector('[data-open]');
+      const notesButton = panel.querySelector('[data-notes]');
+      const baseURL = new URL(openLink.href);
+      let mode = 'after';
+      let ready = false;
+      notesButton.disabled = true;
+
+      function showControls(version) {
+        mode = version;
+        openLink.hash = mode;
+        for (const button of versionButtons) {
+          button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+        }
+      }
+
+      function changeVersion(version) {
+        showControls(version);
+        if (!ready) return;
+        const destination = new URL(baseURL);
+        destination.hash = version;
+        if (frame.contentWindow.location.href !== destination.href) {
+          frame.contentWindow.location.replace(destination.href);
+        } else {
+          frame.contentWindow.scrollTo(0, 0);
+        }
+      }
+
+      function connect() {
+        const doc = frame.contentDocument;
+        if (!doc || doc.URL === 'about:blank' || !doc.querySelector('#after')) return;
+        if (ready) return;
+        ready = true;
+        // The surrounding panel provides the version controls for this embedded view.
+        const embedStyle = doc.createElement('style');
+        embedStyle.textContent = '.bar{display:none!important}';
+        doc.head.append(embedStyle);
+        const notes = doc.getElementById('notes');
+        notesButton.disabled = !notes;
+        if (notes) {
+          notesButton.onclick = () => {
+            if (!notes.open) notes.showModal();
+          };
+          notes.addEventListener('close', () => notesButton.focus({preventScroll:true}));
+        }
+        frame.contentWindow.addEventListener('hashchange', () => {
+          showControls(frame.contentWindow.location.hash === '#before' ? 'before' : 'after');
+        });
+        changeVersion(mode);
+      }
+
+      for (const button of versionButtons) {
+        button.addEventListener('click', () => changeVersion(button.dataset.mode));
+      }
+      frame.addEventListener('load', connect);
+      if (frame.contentDocument?.readyState === 'complete') connect();
+    }
+  </script>
+</body>
+</html>
